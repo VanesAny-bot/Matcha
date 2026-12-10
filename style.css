@@ -1,0 +1,465 @@
+/* Paleta e Fontes do Rebranding Matcha Tea */
+:root {
+  --cor-principal: #799A32;    /* Verde Principal */
+  --cor-secundaria: #ACBE46;   /* Verde Destaque/Botões */
+  --cor-fundo: #F7F4EB;        /* Creme Suave */
+  --cor-texto: #43581D;        /* Verde Escuro para Textos */
+  --cor-branca: #FFFFFF;
+  
+  --fonte-titulos: 'Oswald', sans-serif;
+  --fonte-destaques: 'Inter', sans-serif;
+  --fonte-corpo: 'Roboto', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-corpo);
+  line-height: 1.6;
+  overflow-x: hidden; /* Evita la barra de desplazamiento horizontal durante las animaciones */
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulos);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Header Estático com Layout em Grid de 3 Colunas */
+.site-header {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  padding: 15px 30px;
+  border-bottom: none;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  grid-column: 2;
+}
+
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+  grid-column: 3;
+}
+
+.logo-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--cor-branca);
+}
+
+.brand-title {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  color: var(--cor-texto);
+}
+
+/* Botões */
+.btn-cta {
+  display: inline-block;
+  background-color: var(--cor-secundaria);
+  color: var(--cor-texto);
+  font-family: var(--fonte-destaques);
+  font-size: 1.2rem;
+  padding: 14px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.btn-header {
+  font-size: 0.85rem;
+  padding: 7px 18px;
+  border-radius: 25px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Secção Hero Interativa (Spotlight Effect) */
+.seccao-hero-interativa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 50px 0;
+  min-height: 480px;
+}
+
+.coluna-leyendas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.coluna-leyendas.izquierda {
+  text-align: right;
+}
+
+.coluna-leyendas.derecha {
+  text-align: left;
+}
+
+/* 1. Estado por defecto: Todos nítidos */
+.leyenda-item {
+  filter: blur(0px);
+  opacity: 1;
+  transform: scale(1);
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  padding: 10px;
+}
+
+/* 2. Al pasar el cursor por la sección Hero: Todos se desenfocan */
+.seccao-hero-interativa:hover .leyenda-item {
+  filter: blur(3px);
+  opacity: 0.4;
+}
+
+/* 3. El texto activo (hover): Se enfoca y hace Zoom */
+.seccao-hero-interativa .leyenda-item:hover {
+  filter: blur(0px);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.leyenda-item h4 {
+  font-family: var(--fonte-destaques);
+  font-size: 1.2rem;
+  color: var(--cor-principal);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.leyenda-item p {
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+  line-height: 1.4;
+}
+
+.center-image-container {
+  flex: 0 0 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.floating-img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Layout Content Container */
+.container {
+  max-width: 1050px;
+  margin: 0 auto 40px auto;
+  padding: 0 20px;
+}
+
+.seccao-sobre {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.seccao-sobre h2 {
+  font-size: 2rem;
+  color: var(--cor-texto);
+  margin-bottom: 15px;
+}
+
+.texto-destaque {
+  font-family: var(--fonte-destaques);
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* --- ESTILOS DAS SECÇÕES DE DESTAQUE COM SCROLL --- */
+.seccao-destaque-scroll {
+  background-color: var(--cor-branca);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  box-shadow: 0 6px 20px rgba(67, 88, 29, 0.05);
+
+  /* Controlado dinámicamente mediante JS */
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Posición de entrada desde la derecha */
+.slide-from-right {
+  transform: translateX(300px);
+}
+
+/* Posición de entrada desde la izquierda */
+.slide-from-left {
+  transform: translateX(-300px);
+}
+
+.destaque-texto {
+  flex: 1;
+}
+
+.destaque-texto h3 {
+  color: var(--cor-principal);
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+.destaque-texto p {
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.destaque-imagem {
+  flex: 0 0 320px;
+  display: flex;
+  justify-content: center;
+}
+
+.img-destaque {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Grid / Layout de Benefícios Centrado */
+.seccao-beneficios {
+  margin-top: 60px;
+  margin-bottom: 50px;
+}
+
+.seccao-beneficios h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.grid-beneficios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card-beneficio {
+  background: var(--cor-branca);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(67, 88, 29, 0.06);
+  text-align: center;
+  flex: 1 1 220px;
+  max-width: 280px;
+}
+
+.card-beneficio h3 {
+  color: var(--cor-principal);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.card-beneficio p {
+  font-family: var(--fonte-corpo);
+}
+
+/* Passos de Preparação */
+.seccao-preparacao {
+  text-align: center;
+  background-color: var(--cor-branca);
+  padding: 40px 20px;
+  border-radius: 12px;
+  margin-bottom: 50px;
+}
+
+.seccao-preparacao h2 {
+  margin-bottom: 30px;
+}
+
+.passos-preparacao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.passo {
+  flex: 1;
+  min-width: 200px;
+  max-width: 260px;
+}
+
+.passo .numero {
+  display: inline-block;
+  width: 45px;
+  height: 45px;
+  line-height: 45px;
+  background-color: var(--cor-principal);
+  color: var(--cor-branca);
+  font-family: var(--fonte-titulos);
+  font-size: 1.4rem;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.passo p {
+  font-family: var(--fonte-corpo);
+}
+
+/* Selos e Badges */
+.seccao-selos {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.selos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.badge {
+  background-color: var(--cor-principal);
+  color: var(--cor-branca);
+  font-family: var(--fonte-corpo);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Call to Action Final */
+.seccao-final {
+  text-align: center;
+  background-color: var(--cor-branca);
+  padding: 60px 20px;
+}
+
+.seccao-final h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.seccao-final p {
+  font-family: var(--fonte-corpo);
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+
+/* Rodapé */
+footer {
+  background-color: var(--cor-fundo);
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 0.9rem;
+  font-family: var(--fonte-corpo);
+}
+
+.footer-info p {
+  margin-bottom: 5px;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background-color: var(--cor-secundaria);
+  margin: 20px auto;
+  width: 60%;
+  opacity: 0.5;
+}
+
+.texto-legal {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Responsividade (Móviles y Tablets) */
+@media (max-width: 768px) {
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-left {
+    display: none;
+  }
+
+  .seccao-hero-interativa {
+    flex-direction: column;
+  }
+  
+  .coluna-leyendas.izquierda,
+  .coluna-leyendas.derecha {
+    text-align: center;
+  }
+  
+  .center-image-container {
+    order: -1;
+  }
+
+  .seccao-destaque-scroll {
+    flex-direction: column;
+    padding: 25px;
+    gap: 20px;
+    text-align: center;
+  }
+
+  /* Asegura orden consistente en móviles */
+  .seccao-destaque-scroll.invert-layout {
+    flex-direction: column;
+  }
+
+  .destaque-imagem {
+    flex: 0 0 auto;
+  }
+}
